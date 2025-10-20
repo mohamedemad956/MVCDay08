@@ -1,0 +1,46 @@
+﻿@model StudDeptViewModel
+@{
+    ViewData["Title"] = "Add";
+}
+
+<h1>Add</h1>
+<form method="post" asp-action="SaveAdd" asp-controller="Student">
+    <input asp-for="Id" type="hidden" class="form-control"/>
+    <div>
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Age">Age</label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="DepartmentId">Department</label>
+        <select asp-for="DepartmentId" class="form-control">
+            @foreach (var item in Model.DeptList)
+            {
+                if (item.Id == Model.DepartmentId)
+                {
+                    <option value="@item.Id" selected>@item.Name</option>
+                }
+                else
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+
+            }
+            <span asp-validation-for="DepartmentId" class="text-danger"></span>
+        </select>
+    </div>
+    <input type="submit" value="Create" class="btn btn-primary mt-3 mb-3" />
+</form>
+<a asp-action="ShowAll" asp-controller="Student">Back To List</a>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+
